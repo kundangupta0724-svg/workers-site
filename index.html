@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workers — Find & Book Skilled Trades</title>
+<style>
+:root{--accent:#1e6fff;--muted:#6b7280;--bg:#f7f9fc;--card:#ffffff}*
+{box-sizing:border-box}body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#0f172a}header{background:linear-gradient(90deg,var(--accent),#3ab0ff);color:white;padding:20px 24px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:8px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-weight:700}nav a{color:rgba(255,255,255,0.95);margin-left:16px;text-decoration:none;font-weight:600}main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{display:flex;gap:24px;align-items:center}.hero-card{background:var(--card);padding:28px;border-radius:12px;box-shadow:0 6px 18px rgba(20,30,60,0.06);flex:1}h1{margin:0 0 8px 0;font-size:28px}p.lead{color:var(--muted);margin:0 0 16px}.cta{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:700}.grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,60,0.04)}form label{display:block;margin-top:10px;font-weight:600}input,select,textarea{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6eef8}button{padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}.small{font-size:13px;color:var(--muted)}.worker-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.worker-card{display:flex;gap:12px;align-items:center}.avatar{width:64px;height:64px;border-radius:10px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}.meta{flex:1}.badge{display:inline-block;padding:6px 8px;border-radius:8px;background:#eef2ff;color:var(--accent);font-weight:700}footer{margin:36px 0;text-align:center;color:var(--muted)}.muted{color:var(--muted)}.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:24px}.modal .box{width:100%;max-width:540px;background:var(--card);border-radius:12px;padding:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}.hero{flex-direction:column-reverse}.hero-card{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">W</div><div><div style="font-weight:800">Workers</div><div class="small">Find. Book. Pay. — Local skilled trades made easy</div></div></div>
+<nav><a href="#home">Home</a><a href="#register">Register</a><a href="#find">Find Workers</a><a href="#dashboard">Dashboard</a></nav>
+</header>
+<main>
+<section id="home" class="hero">
+<div class="hero-card">
+<h1>Trusted local workers — fast booking, fair pricing</h1>
+<p class="lead">Welcome to <strong>Workers</strong> — an AI-assisted marketplace connecting homeowners and businesses with verified local tradespeople.</p>
+<p class="small">AI-generated summary: Our smart platform suggests optimal categories and generates professional profiles so skilled workers appear polished and ready for bookings.</p>
+<div style="margin-top:14px"><a class="cta" href="#register">Register as a Worker</a><a class="cta" style="background:#fff;color:var(--accent);margin-left:10px;text-decoration:none;" href="#find">Find Workers</a></div>
+</div>
+</section>
+<div class="grid">
+<div>
+<div id="register" class="card">
+<h2 style="margin-top:0">Worker Registration</h2>
+<form id="registerForm">
+<label>Name</label><input id="w_name" required />
+<label>Email</label><input id="w_email" type="email" required />
+<label>Phone</label><input id="w_phone" />
+<label>Specialty</label><select id="w_specialty" required><option>Painting</option><option>Electrical</option><option>Plumbing</option><option>Carpentry</option><option>Polish</option><option>Cleaning</option><option>Other</option></select>
+<label>Location</label><input id="w_location" />
+<label>Hourly Rate</label><input id="w_rate" type="number" min="0" />
+<label>Short Bio</label><textarea id="w_bio" rows="3"></textarea>
+<label>Profile Picture</label><input id="w_photo" type="file" accept="image/*" />
+<div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button type="submit">Register</button><button type="button" id="aiSuggest">AI Suggest Bio</button><div id="regMsg" class="small muted"></div></div>
+</form>
+</div>
+<div id="find" class="card" style="margin-top:18px">
+<h2 style="margin-top:0">Find & Book Workers</h2>
+<div style="display:flex;gap:8px;margin-bottom:10px"><select id="filterSpecialty"><option value="">All specialties</option><option>Painting</option><option>Electrical</option><option>Plumbing</option><option>Carpentry</option><option>Polish</option><option>Cleaning</option><option>Other</option></select><input id="filterLocation" placeholder="City or area" /><button id="searchBtn">Search</button></div>
+<div id="workerResults" class="worker-list"></div>
+</div>
+</div>
+<aside>
+<div class="card">
+<h3 style="margin:0">Worker Dashboard / Payments</h3>
+<label>Email</label><input id="dashEmail" />
+<div style="margin-top:8px;display:flex;gap:8px"><button id="dashLogin">Login</button><button id="exportData">Export Data</button></div>
+<div id="dashContent" style="margin-top:12px"></div>
+</div>
+</aside>
+</div>
+<footer><div class="small">Made with ❤️ — Workers demo • Data stored locally in your browser</div></footer>
+<script>
+const qs=s=>document.querySelector(s);
+const getStore=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
+const setStore=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+if(!localStorage.getItem('workers'))setStore('workers',[]);
+if(!localStorage.getItem('bookings'))setStore('bookings',[]);
+qs('#aiSuggest').addEventListener('click',()=>{const n=qs('#w_name').value||'Talented Professional',s=qs('#w_specialty').value||'skilled trade',c=qs('#w_location').value||'your area',r=qs('#w_rate').value?('₹'+qs('#w_rate').value+'/hr'):'competitive rates';qs('#w_bio').value=`${n} is an experienced ${s.toLowerCase()} serving ${c}. Reliable, punctual and offering ${r}. Contact to schedule a quick estimate.`});
+qs('#registerForm').addEventListener('submit',async e=>{e.preventDefault();const n=qs('#w_name').value.trim(),em=qs('#w_email').value.trim().toLowerCase(),ph=qs('#w_phone').value.trim(),s=qs('#w_specialty').value,l=qs('#w_location').value.trim(),r=qs('#w_rate').value,b=qs('#w_bio').value.trim();let p='';const f=qs('#w_photo').files[0];if(f)p=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);});const workers=getStore('workers',[]),id='w_'+Date.now();workers.push({id,name:n,email:em,phone:ph,specialty:s,location:l,rate:r
